@@ -1,0 +1,21 @@
+/* Single semantic design vocabulary: Midnight Graphite / Electric Teal / Signal Amber. */
+:root{
+ --midnight:#0E151B;--graphite:#17232B;--steel:#21323C;--steel-hover:#2B404A;
+ --ice:#F0F4F1;--ice-muted:#E2EBE6;--text-primary:#EAF3F0;--text-dark:#18262D;--mist:#92A5A8;
+ --electric:#48E1CF;--electric-hover:#70F1E3;--amber:#F2BB68;--danger:#D96F75;--success:#72D6A0;
+ --surface-canvas:var(--midnight);--surface-nav:rgba(23,35,43,.94);--surface-panel:var(--graphite);--surface-raised:var(--steel);--surface-hover:var(--steel-hover);--surface-glass:rgba(23,35,43,.84);--surface-ice:var(--ice);--surface-ice-muted:var(--ice-muted);
+ --border-dark:rgba(146,165,168,.22);--border-light:rgba(24,38,45,.16);--border-accent:rgba(72,225,207,.48);
+ --button-primary-bg:var(--electric);--button-primary-hover:var(--electric-hover);--button-primary-text:var(--midnight);--button-secondary-bg:var(--steel);--button-danger-bg:var(--danger);
+ --text-muted:var(--mist);--focus-ring:0 0 0 3px rgba(72,225,207,.25);
+ --shadow-card:0 12px 30px rgba(4,10,14,.22);--shadow-floating:0 24px 64px rgba(4,10,14,.38);--shadow-button:0 5px 14px rgba(4,10,14,.24);
+ --radius-xs:6px;--radius-sm:9px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+ --font-body:var(--sans);--font-display:var(--display);--ease-standard:cubic-bezier(.2,.72,.25,1);--motion-fast:140ms;--motion-standard:200ms;
+ /* Stable aliases for existing layout CSS, now mapped to the new palette. */
+ --p17-night-0:var(--midnight);--p17-night-1:var(--midnight);--p17-night-2:var(--graphite);--p17-night-3:var(--steel);
+ --p17-ink:var(--text-primary);--p17-ink-muted:#c4d0ce;--p17-ink-quiet:var(--mist);--p17-bone:var(--ice);--p17-copper:var(--amber);--p17-wine:var(--danger);--p17-wine-bright:var(--danger);
+ --p17-hairline:var(--border-dark);--p17-rim:var(--border-accent);--p17-glass-nav:var(--surface-nav);--p17-glass-panel:var(--surface-panel);--p17-glass-float:var(--surface-raised);
+ --p17-shadow-soft:var(--shadow-card);--p17-shadow-float:var(--shadow-floating);--p17-radius-sm:var(--radius-xs);--p17-radius-md:var(--radius-md);--p17-radius-lg:var(--radius-lg);--p17-radius-xl:var(--radius-xl);
+ --p17-space-1:var(--space-1);--p17-space-2:var(--space-2);--p17-space-3:var(--space-3);--p17-space-4:var(--space-4);--p17-space-6:var(--space-6);--p17-space-8:var(--space-8);--p17-space-12:var(--space-12);--p17-space-16:var(--space-16);--p17-ease:var(--ease-standard);--p17-duration:var(--motion-standard)
+}
+html{scroll-behavior:smooth}body{background:var(--midnight);color:var(--text-primary)}

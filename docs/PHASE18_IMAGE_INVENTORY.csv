@@ -1,0 +1,29 @@
+path,width_px,height_px,aspect_ratio,file_bytes,role/component
+assets/images/backgrounds/hero-pharmacy-night.jpg,1280,720,1.778,167858,hero/landing
+assets/images/characters/bao.jpg,1792,2240,0.800,502150,portrait gallery/profile + interrogation
+assets/images/characters/linh.jpg,1638,2048,0.800,664318,portrait gallery/profile + interrogation
+assets/images/characters/mai.jpg,1816,2270,0.800,921673,portrait gallery/profile + interrogation
+assets/images/characters/tuan.jpg,912,1140,0.800,251808,portrait gallery/profile + interrogation
+assets/images/evidence/body-report.jpg,1248,832,1.500,127370,evidence modal + archive/board
+assets/images/evidence/cabinet-log.jpg,1248,832,1.500,134874,evidence modal + archive/board
+assets/images/evidence/cafe-bill.jpg,1248,832,1.500,94527,evidence modal + archive/board
+assets/images/evidence/camera.jpg,1248,832,1.500,97345,evidence modal + archive/board
+assets/images/evidence/cup-shelf.jpg,1248,832,1.500,87755,evidence modal + archive/board
+assets/images/evidence/fingerprint.jpg,1248,832,1.500,113649,evidence modal + archive/board
+assets/images/evidence/glove.jpg,1248,832,1.500,205256,evidence modal + archive/board
+assets/images/evidence/lab-tea.jpg,1248,832,1.500,110336,evidence modal + archive/board
+assets/images/evidence/ledger.jpg,1248,832,1.500,175043,evidence modal + archive/board
+assets/images/evidence/memo.jpg,1248,832,1.500,103051,evidence modal + archive/board
+assets/images/evidence/phone-log.jpg,1248,832,1.500,81233,evidence modal + archive/board
+assets/images/evidence/shift-log.jpg,1248,832,1.500,78100,evidence modal + archive/board
+assets/images/evidence/window-mark.jpg,1248,832,1.500,188367,evidence modal + archive/board
+assets/images/scenes/closeups/body-desk.jpg,550,367,1.499,31991,scene inspector detail
+assets/images/scenes/closeups/cabinet.jpg,307,503,0.610,23550,scene inspector detail
+assets/images/scenes/closeups/camera.jpg,204,194,1.052,6145,scene inspector detail
+assets/images/scenes/closeups/desk-wide.jpg,588,223,2.637,22445,scene inspector detail
+assets/images/scenes/closeups/phone.jpg,179,129,1.388,5746,scene inspector detail
+assets/images/scenes/closeups/safe.jpg,1248,832,1.500,160617,scene inspector detail
+assets/images/scenes/closeups/trash.jpg,268,302,0.887,12578,scene inspector detail
+assets/images/scenes/closeups/window.jpg,268,345,0.777,19169,scene inspector detail
+assets/images/scenes/pharmacy-room-wide.jpg,1280,720,1.778,137164,hero/landing
+assets/images/characters/phuc.jpg,922,1152,0.800,208138,victim portrait gallery/profile

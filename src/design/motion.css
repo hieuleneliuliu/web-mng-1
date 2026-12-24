@@ -1,0 +1,8 @@
+/* Intentional short motion; no looping ambient effects. */
+:where(button,a,[role=button],summary){-webkit-tap-highlight-color:transparent}
+:where(button,a,[role=button],summary):focus-visible{outline:2px solid var(--p17-bone);outline-offset:3px;box-shadow:0 0 0 6px rgba(166,92,92,.22)}
+:where(button,a,[role=button],summary):disabled{cursor:not-allowed;filter:saturate(.55);opacity:.58}
+.phase17-reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity 650ms var(--p17-ease),transform 650ms var(--p17-ease)}.phase17-reveal.is-revealed{opacity:1;transform:none}.phase17-reveal:nth-child(2){transition-delay:70ms}.phase17-reveal:nth-child(3){transition-delay:130ms}.phase17-reveal:nth-child(4){transition-delay:190ms}
+@keyframes p17-modal-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes p17-evidence-found{0%{box-shadow:0 0 0 0 rgba(212,170,123,.5)}100%{box-shadow:0 0 0 10px rgba(212,170,123,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.phase17-reveal{opacity:1;transform:none}}
+@media (hover:none){.landing-visual img{transform:none!important;will-change:auto!important}}

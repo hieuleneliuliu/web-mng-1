@@ -1,0 +1,25 @@
+{
+  "name": "tach-tra-cuoi-cung",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "node --experimental-strip-types --test test/qa.test.cjs test/game-domain.test.mjs && node --import tsx --test test/react-store.test.tsx",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

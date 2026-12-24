@@ -1,0 +1,4 @@
+/* Phase 28 QA fixes: passive scene overlays must not intercept hotspot targets. */
+.scene-react-shell .scene-caption{pointer-events:none}.scene-react-shell .scene-camera-tools{pointer-events:none}.scene-react-shell .scene-camera-tools button{pointer-events:auto}
+/* EndingPanel is a flex item with automatic min-content sizing; constrain it to the mobile stage. */
+@media(max-width:680px){#endingView>.ending-experience{width:100%;min-width:0}}

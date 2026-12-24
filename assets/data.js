@@ -384,6 +384,16 @@ window.GAME_DATA = {
     }
   ],
 
+  boardConnections: [
+    { id: "tea-after-pour", a: "labTea", b: "cupShelf", label: "Độc ở tách riêng", insight: "Ấm trà và chén bà Mai sạch, còn tách nạn nhân nhiễm độc: chất độc được thêm sau khi rót." },
+    { id: "arsenic-access", a: "cabinetLog", b: "glove", label: "Đường lấy thạch tín", insight: "Ô thạch tín 50g bị lấy cùng lọ rỗng và găng tay nhiễm độc: vật chứng từ tủ thuốc nối tới lối hẻm." },
+    { id: "time-and-touch", a: "camera", b: "fingerprint", label: "Thời điểm và dấu chạm", insight: "Camera đặt người quay lại vào đúng khung giờ; dấu vân tay của Bảo nằm trên tách sau khi Mai rời phòng." },
+    { id: "entry-route", a: "camera", b: "windowMark", label: "Lối vào hẻm sau", insight: "Camera ghi người vào hẻm; then cửa sổ lỏng là lối tiếp cận phù hợp với hiện trường khóa trong." },
+    { id: "fraud-deadline", a: "ledger", b: "memo", label: "182 triệu và hạn kiểm kê", insight: "Sổ quỹ cho thấy khoản thiếu; giấy hẹn đặt cuộc kiểm kê sáng hôm sau trước mặt bà Mai." },
+    { id: "tuan-alibi", a: "cafeBill", b: "camera", label: "Đối chiếu ngoại phạm Tuấn", insight: "Hóa đơn và nhân chứng quán café đặt Tuấn ở nơi khác trong lúc camera ghi người tại hẻm sau." },
+    { id: "linh-alibi", a: "shiftLog", b: "phoneLog", label: "Cuộc gọi và ca trực Linh", insight: "Log bệnh viện đặt Linh ở ca trực; cuộc gọi 20:42 là cuộc gọi cô nhận từ cha, không phải bằng chứng cô có mặt tại tiệm." }
+  ],
+
   deductions: [
     {
       id: "dq1", title: "Chất độc được đưa vào bằng cách nào?",
@@ -456,6 +466,30 @@ window.GAME_DATA = {
       methodWrong: "Cách thức chưa đúng. Chất độc chỉ nằm trong tách của nạn nhân — không nằm trong ấm, không nằm trong bánh. Hãy nghĩ xem tách đó được rót lúc nào, ai chạm vào nó sau đó, và nạn nhân uống nó trước mấy giờ.",
       motiveWrong: "Động cơ chưa thuyết phục. Hãy xem lại sổ quỹ: điều gì sắp xảy ra vào 9 giờ sáng 15/11, ai sẽ bị lộ, và lựa chọn “giá họa” nào có sẵn ngay trong buổi chiều hôm đó?"
     }
+  },
+
+  reveal: {
+    title: "“Tôi chỉ định làm bố đau bụng…”",
+    introduction: "Trước đầy đủ chứng cứ — vân tay trên tách, thạch tín trong tủ độc chỉ anh ta có chìa, camera 20:24 anh ta chối quanh — Trần Quốc Bảo cúi đầu thừa nhận toàn bộ. Dưới đây là lời thú tội của anh ta và bản dựng lại vụ án từ chính những gì bạn đã suy luận.",
+    reconstruction: [
+      ["Tháng 9–10", "Bảo làm giả hai hóa đơn của công ty Thiên Minh, rút <b>182 triệu</b> từ quỹ tiệm để trả nợ đánh bạc bên ngoài. Ông Phúc chưa phát hiện."],
+      ["13/11", "Ông Phúc phát hiện sổ quỹ không khớp kho, gọi cho Tuấn xác minh hóa đơn và ghi giấy hẹn <b>kiểm kê 9h sáng 15/11</b> trước mặt bà Mai. Bảo nghe thấy — và hoảng sợ."],
+      ["Chiều 13/11", "Ngay sau khi nghe lén cuộc điện thoại đó, Bảo lén lấy <b>một lọ thạch tín 50g</b> từ tủ độc (anh ta giữ chìa dự phòng), tẩy xóa dòng nhật ký xuất thuốc ngày 13/11 và giấu lọ trong tủ đồ cá nhân ở tiệm để chờ cơ hội."],
+      ["18:10", "Tuấn đến đòi nợ 200 triệu và cãi lớn với ông Phúc. Bảo nhìn thấy cơ hội giá họa: một người ngoài có động cơ công khai, một cái chết bất thường đêm đó sẽ tự động trỏ về Tuấn."],
+      ["19:30", "Bảo giả vờ hết ca về nhà — nhưng thực chất chờ trong quán nước đầu ngõ, tính đường quay lại."],
+      ["20:10–20:14", "Bà Mai pha trà sâm như mọi tối, bưng tách của chồng vào phòng bào chế, tự uống chén của mình ở bếp rồi lên lầu. Tách của ông Phúc lúc này <b>sạch độc</b>."],
+      ["20:24", "Bảo từ hẻm sau mở cửa sổ bằng điểm lỏng then mà chính anh ta từng sửa, lén khuấy thạch tín vào tách trà. Dấu vân tay của anh ta in trên thành tách."],
+      ["20:31", "Bảo rời hẻm, vứt găng tay dính bột và lọ rỗng xuống thùng rác đầu hẻm rồi về nhà. Camera ghi lại toàn bộ."],
+      ["20:42", "Ông Phúc gọi cho Linh, giọng khàn đặc vì ngộ độc thạch tín bắt đầu phát tác. Ông gọi Bảo lúc 20:48 — Bảo không dám nghe."],
+      ["21:05–21:35", "Ông Phúc tử vong. Lúc 21:15, Bảo nhắn tin chúc ông ngủ ngon và hẹn kiểm kê sáng mai — như thể chưa từng quay lại."],
+      ["22:05", "Bà Mai phá cửa khóa trong, phát hiện thi thể, báo cảnh sát. Điểm yếu then cửa sổ và thùng rác hẻm sau là nơi sự thật bắt đầu lộ ra."]
+    ],
+    innocent: [
+      ["Nguyễn Thu Mai", "Pha trà bằng cả thói quen 40 năm, không có chìa tủ độc, chén trà của bà sạch độc. Bí mật của bà — biết chuyện biển thủ mà giấu — là lỗi của một người mẹ/mẹ chồng yếu lòng, không phải của kẻ giết người. Bà là người đầu tiên phá cửa cầu cứu."],
+      ["Đỗ Khánh Linh", "Cãi nhau về việc bán nhà là thật, nhưng bằng chứng ca trực và chấm vân tay 20:02 đặt cô ở bệnh viện suốt đêm; bánh cô mang đến sạch độc. Cô nhận cuộc gọi cuối cùng của cha khi đã không còn kịp cứu ông."],
+      ["Vũ Minh Tuấn", "Đòi nợ gay gắt là thật, nhưng hóa đơn quán café, ảnh định vị và nhân chứng độc lập xác nhận anh ở cách hiện trường sáu cây số. Cái chết của con nợ còn hại anh hơn có lợi — và chính anh là người vạch trần hai hóa đơn giả mạo danh công ty mình."]
+    ],
+    outcome: "Trần Quốc Bảo bị bắt giữ và khởi tố về tội giết người cùng tội chiếm đoạt tài sản. Nhà thuốc Phúc Thọ đóng cửa một thời gian; bà Mai bàn giao sổ sách cho cơ quan điều tra, Linh quyết định giữ lại tiệm như một lời xin lỗi muộn gửi cha — sau khi khoản nợ của Tuấn được xử lý bằng tài sản thừa kế được công chứng rõ ràng."
   },
 
   confession: [

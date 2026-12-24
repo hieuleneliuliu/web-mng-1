@@ -1,60 +1,50 @@
-# Quy trình playtest — 3 người chơi, save trắng
+# Kế hoạch playtest — Phase 8
 
-Mục tiêu: kiểm chứng bằng người chơi thật rằng một người lần đầu, không biết trước
-đáp án, phá trọn vụ án trong **khoảng 15 phút** (chấp nhận 12–18 phút), tự suy luận
-được và giải thích được vì sao đáp án cuối cùng đúng. Lưu ý: 15 phút là thời gian
-trải nghiệm của người chơi, không phải thời gian phát triển game và **không** phải
-giới hạn đếm ngược trong game.
+**Trạng thái: CHỜ TUYỂN NGƯỜI CHƠI MỚI.** Chưa có lượt người thật nào được ghi nhận trong đợt này; không có kết luận về mục tiêu 15 phút. Mục tiêu lý tưởng là khoảng 15 phút, khoảng chấp nhận 12–18 phút; đây là mục tiêu phân tích, không phải giới hạn chơi.
 
-## Chuẩn bị cho mỗi người chơi
+## Mục tiêu và tiêu chí
 
-1. Mở game trong cửa sổ trình duyệt mới (hoặc bấm **“Chơi lại từ đầu”** và xác nhận
-   xóa save). Kiểm tra đồng hồ “Thời gian điều tra” đang ở 00:00 trước khi bắt đầu.
-2. Nói đúng một câu hướng dẫn, không hơn: *“Bạn hãy phá vụ án này. Không ai gợi ý
-   trong lúc chơi; nếu bế tắc cứ tự khám phá trong sổ tay điều tra.”*
-3. Không được: xem trước lời giải trong `docs/CASE_DESIGN.md`, dùng cheat/devtools,
-   hỏi người khác, hoặc được người quan sát gợi ý đáp án/chủ đề.
-4. Người quan sát chỉ ghi chép, không tương tác. Bắt đầu tính giờ khi người chơi
-   bấm **“Mở hồ sơ & vào hiện trường”**.
+Kiểm tra xem người mới có tự khám phá và phá án, hiểu chứng cứ–động cơ–diễn biến, dùng được Evidence Board và deduction gate hay không. Tuyển tối thiểu **5 người mới** chưa từng chơi, chưa đọc lời giải/thiết kế vụ án. Cấp cố định một mã ẩn danh cho từng lượt hợp lệ: P01, P02, P03, P04, P05 (người thứ sáu trở đi P06…). Không tái sử dụng mã cho người khác; không ghi tên/email/tài khoản. Báo cáo median, mean, min, max thời lượng; completion rate; thời lượng từng giai đoạn; sai lầm, trợ giúp, dừng giữa chừng và câu trả lời hậu kiểm. Với n<5 hoặc thiếu lượt, ghi rõ thiếu mẫu; không khẳng định đạt.
 
-## Ghi nhận sau mỗi lượt
+## Chuẩn bị và phiên chơi
 
-- Bấm **“Xuất nhật ký playtest (JSON)”** (chân trang hoặc màn hình kết thúc) và lưu
-  file theo tên `playtest-nguoi-01.json`, `playtest-nguoi-02.json`, `playtest-nguoi-03.json`.
-  File chứa thời lượng thực tế, điểm hiện trường đã khám, vật chứng đã lấy, số lần
-  trả lời suy luận/kết luận sai và mốc thời gian từng hành động.
-- Hỏi lại người chơi **sau khi họ phá án xong** (không hỏi trong lúc chơi):
-  1. “Bạn nghĩ ai gây án, bằng cách nào, động cơ gì — vì sao?” (đối chiếu với
-     hung thủ/cách thức/động cơ thực tế trong game).
-  2. “Bạn bị mắc/khó hiểu nhất ở đoạn nào? Vì sao?”
-  3. “Có đoạn nào bạn phải đoán mò không?”
-  4. “Có đoạn nào văn bản dài hoặc thao tác lặp lại khiến bạn chán không?”
+1. Dùng môi trường cùng phiên bản, thiết bị/viewport phù hợp; ghi loại thiết bị và kích thước viewport, không ghi định danh thiết bị. Không dùng save cũ: ở trang đầu chọn **Chơi lại từ đầu**, xác nhận reset và kiểm tra save trắng trước người tiếp theo. Tốt nhất dùng browser profile riêng hoặc xóa riêng save game giữa các lượt; không xóa dữ liệu khác của người tham gia.
+2. Giải thích nghiên cứu, dữ liệu được ghi cục bộ, export chỉ khi yêu cầu, không gửi mạng; hỏi đồng ý rõ ràng. Người không đồng ý vẫn được chơi, nhưng không bật ghi nhận. Chỉ sau đồng ý bật **Tham gia playtest ẩn danh**, nhập mã Pxx. Có thể tắt ở thanh trên; tắt sẽ xóa log lượt trong tab. Không nhập dữ liệu cá nhân.
+3. Người chơi bắt đầu từ briefing. Không hướng dẫn, gợi ý đáp án, đặt giới hạn, nhắc đồng hồ hay tự động bỏ thoại/kết thúc. Tùy chọn think-aloud chỉ khi tự nguyện; người điều phối không phản hồi nội dung suy luận. Có thể dừng bất cứ lúc nào.
+4. Ghi thời điểm wall-clock bắt đầu/kết thúc và các câu trả lời hậu kiểm. Game export chỉ có thời điểm bắt đầu/kết thúc lượt khi game state cung cấp; “thời gian briefing đến start” là ước lượng từ thời điểm consent, không thay thế quan sát viên và không nên dùng nếu form được bật trước phiên lâu. `elapsedSeconds` là wall elapsed; active time **không đo** và không được suy diễn. Giai đoạn lấy từ lần điều hướng màn đầu/cuối, không loại thời gian tab ẩn/nghỉ; diễn giải như wall time trong màn. Phân tích chi tiết xem schema export.
+5. Sau phiên, chỉ theo yêu cầu rõ ràng bấm **Xuất nhật ký playtest** ở ending. JSON tải xuống trên máy; người điều phối bảo quản theo quy trình đã thông báo. Không gửi lên server tự động. Ghi trợ giúp/dừng và câu trả lời hậu kiểm vào bảng dưới đây, không đưa tên.
 
-## Mẫu bảng tổng hợp (điền cho 3 người)
+## Đồng ý tham gia
 
-| Người chơi | Thời gian thực tế | Phá án đúng? | Số lần chọn sai (suy luận + kết luận) | Điểm mắc kẹt / phải đoán mò | Ghi chú |
-|---|---|---|---|---|---|
-| 1 |  |  |  |  |  |
-| 2 |  |  |  |  |  |
-| 3 |  |  |  |  |  |
-| **Trung vị** |  |  |  |  |  |
+“Đây là phiên thử nghiệm tự nguyện. Trò chơi không giới hạn thời gian và bạn có thể dừng bất cứ lúc nào. Nếu đồng ý bật ghi nhận, ứng dụng lưu sự kiện trong kho playtest riêng của trình duyệt (khác save gameplay) và chỉ tạo tệp JSON khi bạn chủ động xuất. Dữ liệu gồm mã ẩn danh bạn nhập, dấu thời gian, tiến độ và thao tác trong game; không cần tên/email/tài khoản và không được gửi tự động ra ngoài. Bạn có thể tắt ghi nhận bất kỳ lúc nào; khi tắt, log của lượt consent hiện tại bị xóa khỏi kho playtest riêng. Archive legacy không có mã người tham gia được giữ cách ly, không gán cho mã mới. Bạn có đồng ý tham gia và ghi nhận playtest không?”
 
-## Tiêu chí đạt và cách chỉnh nếu lệch
+Người điều phối đánh dấu đồng ý riêng trên form kiểm soát, không lưu thông tin nhận dạng trong JSON. Không đồng ý thì vẫn cho chơi, không bật checkbox.
 
-- **Trung vị ~12–18 phút, cả 3 người phá đúng và giải thích được:** đạt. Giữ nguyên.
-- **Trung vị dưới ~10 phút vì giải quá dễ / đoán trúng:** tăng chiều sâu suy luận —
-  ví dụ bắt buộc thêm một mắt xích đối chất trước khi mở bảng suy luận, hoặc thêm
-  một câu hỏi suy luận trung gian. Không kéo dài bằng văn bản lặp lại.
-- **Trung vị trên ~20 phút, hoặc có người kẹt vì không hiểu cần làm gì:** tinh giản —
-  rút ngắn đoạn văn bị phàn nàn, làm rõ gợi ý trong sổ tay điều tra, bỏ thao tác thừa.
-  Không được cắt bước suy luận then chốt khiến game thành đoán mò.
-- **Có người bị khóa điều kiện oan (bảng suy luận không mở mà không rõ thiếu gì):**
-  đây là lỗi nghiêm trọng — sửa ngay danh sách thiếu trong màn hình khóa của bảng
-  suy luận / sổ tay điều tra trước khi playtest tiếp.
+## Bảng tổng hợp kết quả (để trống trước khi có người thật)
 
-## Lưu ý trung thực khi báo cáo
+| Mã | Thiết bị / viewport | Bắt đầu | Kết thúc | Tổng phút | Hiện trường | Kiểm tra chứng cứ / board | Thẩm vấn | Suy luận | Kết luận | Hoàn tất? | Sai board / deduction / cáo buộc | Trợ giúp | Mắc / dừng | Hiểu động cơ và diễn biến (hậu kiểm) |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| P01 | | | | | | | | | | | | | | |
+| P02 | | | | | | | | | | | | | | |
+| P03 | | | | | | | | | | | | | | |
+| P04 | | | | | | | | | | | | | | |
+| P05 | | | | | | | | | | | | | | |
 
-Chỉ ghi nhận thời gian thực tế đo được từ đồng hồ trong game / file JSON xuất ra.
-Không tự điền số liệu thay người chơi. Nếu môi trường hiện tại không mời được người
-chơi thật, hãy báo cáo rõ là mới kiểm thử tự động (luồng đúng + nhánh sai) và để
-bảng trên trống chờ 3 lượt playtest của người thật.
+## Câu hỏi hậu kiểm không dẫn dắt
+
+- Theo bạn chuyện gì đã xảy ra? Vì sao bạn nghĩ vậy?
+- Bằng chứng nào quan trọng nhất? Có chi tiết nào mâu thuẫn hoặc khó hiểu?
+- Động cơ của người bạn chọn là gì? Mức chắc chắn 1–5 và vì sao?
+- Có lúc nào bạn không biết cần làm gì tiếp theo? Kể lại điểm đó.
+- Có nội dung lặp, thừa, khó đọc hoặc thiếu thông tin không? Điều gì khiến bạn nghĩ vậy?
+- Bạn có cần trợ giúp hoặc muốn dừng không? Nếu có, lúc nào và vì sao?
+
+## Định nghĩa giai đoạn dự kiến
+
+Briefing ~1 phút; scene ~4; phân tích evidence ~2; 4 suspects ~4; Board/deduction ~3; kết luận ~1. Đây là giả thuyết để đối chiếu, không phải target ép từng người. Export ghi `scene`, `interrogate`, `board`, `deduction`, `accuse`, `ending` theo lần điều hướng; khoảng thời gian ngoài các màn đó (ví dụ briefing) không bị gán vào stage. Mở/đóng evidence inspector được ghi riêng với thời lượng tham chiếu; có thể chồng lên stage nên không cộng hai số như các khoảng độc lập.
+
+## Đọc export và bảo vệ dữ liệu
+
+Schema payload export v2: `participantCode`; `startedAt`, `completedAt`, `exportedAt`; `elapsedSeconds`; `activeTimeSeconds: null` kèm lý do; `stageElapsedSeconds`; `stageVisits`; `evidenceInspection`; tiến độ màn, scene/evidence/topics, board đúng, số lỗi deduction/final/board, `solved`, `progressAtExport`, `events`. Event chi tiết chỉ bắt đầu được thêm sau opt-in. Không có telemetry/network upload. Export không có browser viewport tự động; điều phối viên ghi vào bảng. Nếu consent bị tắt, log hiện tại bị xóa và export không khả dụng. Tránh chia sẻ JSON thô ngoài nhóm được thông báo vì nó có thời điểm và chuỗi thao tác chi tiết.
+
+Kho dữ liệu playtest riêng dùng key `tach-tra-playtest-v1`, schemaVersion 1; consent đang bật được giữ theo session riêng, mặc định tắt. Save gameplay `tach-tra-cuoi-cung-v1` dùng `saveVersion: 2` và không chứa trường `log`. Log legacy được sao chép nguyên trạng vào `legacyArchives` với `participantCode: null`; bản save nguồn chính xác được giữ ở key backup có hậu tố hash. Không tự gán archive cũ cho P01–P05, không tự bật consent, và không tự xóa archive/backup. Không sửa nội dung/nút thắt để chạy nhanh hơn trước khi tối thiểu 5 lượt hợp lệ được xem xét. Đồng hồ ở thanh gameplay đã được gỡ; người chơi không thấy timer chạy trong lúc điều tra. Thời lượng chỉ xuất hiện sau khi kết thúc hoặc trong export. Chỉ cân bằng khi có bằng chứng lặp lại, và regression lại toàn bộ đường chứng cứ, board, gate, cáo buộc, ending, save/load/restart; bảo toàn canon và số lượng nội dung.

@@ -1,0 +1,8 @@
+/* Deliberate surfaces: glass only on floating/nav layers; content panels stay opaque. */
+.glass-subtle,.glass-standard,.glass-premium{position:relative;isolation:isolate;color:var(--text-primary);border:1px solid var(--border-dark);box-shadow:var(--shadow-card)}
+.glass-subtle{background:linear-gradient(145deg,rgba(234,243,240,.055),transparent 48%),var(--surface-nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.glass-standard{background:linear-gradient(145deg,rgba(234,243,240,.035),transparent 55%),var(--surface-panel)}
+.glass-premium{background:linear-gradient(145deg,rgba(234,243,240,.07),transparent 46%),rgba(23,35,43,.96);border-color:var(--border-accent);box-shadow:var(--shadow-floating);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-subtle,.glass-premium{background:var(--graphite)}}
+@media(max-width:720px){.glass-subtle,.glass-premium{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}}
+@media(prefers-reduced-transparency:reduce){.glass-subtle,.glass-premium{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--graphite)}}

@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
+const dom=new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>',{url:'http://localhost/'});
+Object.assign(globalThis,{window:dom.window,document:dom.window.document,HTMLElement:dom.window.HTMLElement,Node:dom.window.Node,CustomEvent:dom.window.CustomEvent,IS_REACT_ACT_ENVIRONMENT:true});
+const React=await import('react');
+const {act}=React;
+const {createRoot}=await import('react-dom/client');
+const {GameProvider,useGame}=await import('../src/game/context.tsx');
+const {InvestigationNavigation}=await import('../src/components/InvestigationNavigation.tsx');
+const {createGameStore}=await import('../src/game/state.ts');
+const emptyData={scenes:[],evidence:{},suspects:[],deductions:[],boardConnections:[],accusation:{correct:{},feedback:{}}};
+function Probe(){const {state}=useGame();return <output data-testid="state">{JSON.stringify({started:state.started,evidence:state.evidence,topic:state.topicsDone,links:state.boardLinks,deductions:state.deductionSolved,accusation:state.accuseSel,ended:state.endedAt})}</output>;}
+test('React useSyncExternalStore rerender sau action liên tiếp, snapshot ổn định và cleanup subscription',async()=>{
+ let writes='';const storage={getItem:()=>writes||null,setItem:(_key:string,value:string)=>{writes=value;}};
+ const store=createGameStore(storage);let active=0;const subscribe=store.subscribe.bind(store);store.subscribe=(listener)=>{active++;const off=subscribe(listener);return()=>{active--;off();};};
+ const root=createRoot(document.getElementById('root')!);
+ await act(async()=>{root.render(<React.StrictMode><GameProvider store={store} data={emptyData}><Probe/><InvestigationNavigation/></GameProvider></React.StrictMode>);});
+ const output=()=>document.querySelector('[data-testid="state"]')!.textContent!;
+ assert.match(output(),/"started":false/);assert.equal(active,1);
+ const initial=store.getState();assert.equal(store.getState(),initial);
+ await act(async()=>{store.dispatch({type:'game/start',startedAt:10});store.dispatch({type:'evidence/grant',evidenceId:'labTea'});});
+ assert.match(output(),/"started":true/);assert.match(output(),/"labTea":true/);const boardButton=[...document.querySelectorAll('button')].find(button=>button.textContent?.includes('Bảng ghim'))!;assert.equal(boardButton.disabled,false);await act(async()=>{boardButton.click();});assert.equal(store.getState().view,'board');
+ await act(async()=>{store.dispatch({type:'topic/complete',topicId:'maiTea'});store.dispatch({type:'board/link',linkId:'tea-after-pour'});});
+ assert.match(output(),/"maiTea":true/);assert.match(output(),/tea-after-pour/);
+ await act(async()=>{store.dispatch({type:'deduction/answer',deductionId:'dq1',correct:true});store.dispatch({type:'accusation/select',group:'killer',value:'bao'});});
+ assert.match(output(),/"dq1"/);assert.match(output(),/"killer":"bao"/);
+ await act(async()=>{root.unmount();});assert.equal(active,0);
+ const restored=createGameStore(storage);const restoredRoot=createRoot(document.getElementById('root')!);
+ await act(async()=>{restoredRoot.render(<GameProvider store={restored} data={emptyData}><Probe/></GameProvider>);});
+ assert.match(output(),/"labTea":true/);assert.equal(restored.getState().view,'board');
+ await act(async()=>{restoredRoot.unmount();});dom.window.close();
+});

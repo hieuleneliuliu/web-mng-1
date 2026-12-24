@@ -1,0 +1,24 @@
+#navigationReactRoot{display:contents}
+.case-seal .case-stamp {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-content: center;
+  border: 1px solid rgba(165, 35, 53, .75);
+  color: #c04b59;
+  font: 600 9px/1.35 'IBM Plex Mono', monospace;
+  letter-spacing: .12em;
+  text-align: center;
+  transform: rotate(9deg);
+  background: rgba(7, 7, 7, .45);
+  box-shadow: inset 0 0 0 3px rgba(165, 35, 53, .08), 0 0 28px rgba(89, 13, 26, .14);
+  transition: transform 350ms cubic-bezier(.2,.7,.2,1), box-shadow 350ms ease;
+}
+.case-seal:hover .case-stamp { transform: rotate(4deg) scale(1.04); box-shadow: inset 0 0 0 3px rgba(165,35,53,.12), 0 0 34px rgba(89,13,26,.28); }
+.case-stamp--ivory { color: #f3ecea; }
+.case-stamp--muted { color: #786b6b; }
+.case-section-title { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; padding-bottom:.5rem; border-bottom:1px solid rgba(192,75,89,.24); }
+.case-section-title__kicker { margin-bottom:.25rem; color:#c04b59; font:500 9px/1.5 'IBM Plex Mono',monospace; letter-spacing:.2em; text-transform:uppercase; }
+.case-section-title h3 { margin:0; color:#f3ecea; font:600 1.12rem/1.3 'Literata',serif; }
+.case-section-title__aside { flex-shrink:0; }
+@media (prefers-reduced-motion: reduce) { .case-seal .case-stamp { transition:none; } }
